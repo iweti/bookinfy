@@ -1,4 +1,4 @@
-# Bookinfy
+# igluu
 
 MVP visual de uma plataforma de agendamento e gestão para barbearias, salões e negócios de cuidado. Construído com Next.js, TypeScript e Tailwind CSS.
 
@@ -11,4 +11,4 @@ npm run dev
 
 Requer Node.js 22.18 ou superior. Abra `http://127.0.0.1:3000`. Use “Explorar como dono(a)” ou “Explorar como funcionário(a)” em `/login`.
 
-A documentação completa fica exclusivamente no [vault bookinfy-obsidian](../bookinfy-obsidian/Bookinfy.md). Leia [AGENTS.md](./AGENTS.md) antes de alterar o projeto.
+A documentação completa fica exclusivamente no [vault iweti-obsidian](https://github.com/iweti/iweti-obsidian/blob/main/bookinfy/bookinfy.md). Leia [AGENTS.md](./AGENTS.md) antes de alterar o projeto.

@@ -242,9 +242,9 @@ function ProfessionalForm({
           name="color"
           defaultValue={professional?.color ?? "purple"}
         >
-          <option value="purple">Roxo</option>
+          <option value="purple">Azul</option>
           <option value="peach">Pêssego</option>
-          <option value="blue">Azul</option>
+          <option value="blue">Azul-claro</option>
         </select>
       </div>
       <fieldset className="service-checkboxes">

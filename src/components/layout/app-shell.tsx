@@ -198,7 +198,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Brand />
         <EmptyState
           title="Seu espaço de gestão está aqui."
-          description="Escolha um perfil para explorar o painel demonstrativo do Bookinfy."
+          description="Escolha um perfil para explorar o painel demonstrativo do igluu."
           action={<ButtonLink href="/login">Acessar demonstração</ButtonLink>}
         />
         <Credit />
@@ -270,10 +270,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </main>
         <footer className="app-footer">
           <Credit />
-          <span>
-            Feito para o seu próximo passo.{" "}
-            <span className="purple-star">✦</span>
-          </span>
         </footer>
       </div>
       {menuOpen ? (
