@@ -397,6 +397,9 @@ function AgendaContent() {
             <i className="status-dot purple" /> Agendado / confirmado
           </span>
           <span>
+            <i className="status-dot cyan" /> Em atendimento
+          </span>
+          <span>
             <i className="status-dot green" /> Concluído
           </span>
           <span>

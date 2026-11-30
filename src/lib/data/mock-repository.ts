@@ -7,6 +7,7 @@ import { demoDataSchema } from "./schema";
 import type { BookingRepository, DemoSnapshot } from "./repository";
 import type { DemoData, Role } from "@/types/domain";
 
+// Preserve a chave para abrir os dados das versões anteriores da demonstração.
 const STORAGE_KEY = "bookinfy.demo.v1";
 let snapshot: DemoSnapshot = null;
 const listeners = new Set<() => void>();

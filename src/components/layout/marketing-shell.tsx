@@ -47,7 +47,7 @@ export function MarketingHeader() {
             Entrar <ArrowUpRight size={15} />
           </Link>
           <ButtonLink href="/cadastro" className="header-cta">
-            Conhecer o Bookinfy
+            Criar conta demo
           </ButtonLink>
           <button
             className="icon-button mobile-menu-toggle"
@@ -90,12 +90,7 @@ export function MarketingFooter() {
       <div className="container footer-main">
         <div>
           <Brand />
-          <p>
-            Mais tempo para cuidar.
-            <br />
-            Mais espaço para crescer.
-          </p>
-          <span className="footer-demo">MVP visual · Etapa 1</span>
+          <p>Agendamento e gestão para negócios de atendimento.</p>
         </div>
         <div>
           <h3>Explore</h3>
@@ -108,10 +103,6 @@ export function MarketingFooter() {
           <Link href="/agendar">Agendamento online</Link>
           <Link href="/login">Painel de gestão</Link>
           <Link href="/cadastro">Criar conta demonstrativa</Link>
-        </div>
-        <div className="footer-note">
-          <span className="small-dot" /> Feito para sua próxima fase.
-          <p>Uma experiência de gestão para quem cuida de pessoas.</p>
         </div>
       </div>
       <div className="container footer-bottom">

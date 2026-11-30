@@ -154,8 +154,9 @@ function BookingFlow({ step }: { step: BookingStep }) {
     const ics = [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
-      "PRODID:-//Bookinfy//Demo//PT-BR",
+      "PRODID:-//igluu//Demo//PT-BR",
       "BEGIN:VEVENT",
+      // Keep the same identifier when a booking is exported again.
       `UID:${lastBooking.id}@bookinfy.demo`,
       `DTSTAMP:${stamp(new Date())}`,
       `DTSTART:${stamp(start)}`,
@@ -172,7 +173,7 @@ function BookingFlow({ step }: { step: BookingStep }) {
     );
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = "bookinfy-demonstracao.ics";
+    anchor.download = "igluu-demonstracao.ics";
     anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }

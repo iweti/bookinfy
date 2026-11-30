@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
-  CalendarDays,
   Check,
   Eye,
   EyeOff,
@@ -23,7 +22,7 @@ import {
   Field,
   InlineError,
 } from "@/components/ui/primitives";
-import { ProductPreview } from "@/features/marketing/sections";
+import { ProductPreview } from "@/features/marketing/product-preview";
 import { useDemo } from "@/lib/data/use-demo";
 import { repository } from "@/lib/data/mock-repository";
 import type { Role } from "@/types/domain";
@@ -91,49 +90,15 @@ export function AuthScreen({
   return (
     <div className="auth-page">
       <aside className="auth-story">
-        <Brand light />
+        <Brand />
         <div className="auth-story-copy">
-          <span className="auth-eyebrow">
-            <span className="small-dot" /> SUA PRÓXIMA FASE COMEÇA AQUI.
-          </span>
           <h2>
-            {register ? (
-              <>
-                Quem cuida de gente
-                <br />
-                também merece
-                <br />
-                <em>uma rotina leve.</em>
-              </>
-            ) : (
-              <>
-                O próximo nível
-                <br />
-                da sua gestão
-                <br />
-                <em>tá aqui.</em>
-              </>
-            )}
+            Seu negócio, <em>em ordem.</em>
           </h2>
-          <p>
-            Mais organização na agenda.
-            <br />
-            Mais tempo para o seu negócio.
-          </p>
+          <p>Veja horários, clientes e atendimentos em uma única agenda.</p>
         </div>
         <div className="auth-product">
-          <ProductPreview compact />
-        </div>
-        <div className="auth-story-bottom">
-          <span className="auth-story-check">
-            <Check size={23} strokeWidth={3} />
-          </span>
-          <p>
-            Um lugar para organizar.
-            <br />
-            <strong>Mais espaço para crescer.</strong>
-          </p>
-          <CalendarDays size={26} />
+          <ProductPreview />
         </div>
       </aside>
       <div className="auth-main">
@@ -155,13 +120,13 @@ export function AuthScreen({
                 <Check size={26} strokeWidth={3} />
               )}
             </span>
-            <p className="eyebrow">BOOKINFY · SEU NEGÓCIO EM SINTONIA</p>
+
             <h1>
               {recover
-                ? "Um novo começo."
+                ? "Recuperar senha"
                 : register
-                  ? "Dê espaço ao próximo passo."
-                  : "Bom ter você por aqui."}
+                  ? "Crie sua conta demonstrativa"
+                  : "Entrar no igluu"}
             </h1>
             <p>
               {recover
@@ -354,7 +319,7 @@ export function AuthScreen({
           <p className="auth-switch">
             {register ? "Já conhece o seu próximo passo?" : "Chegando agora?"}{" "}
             <Link href={register || recover ? "/login" : "/cadastro"}>
-              {register || recover ? "Faça login" : "Conheça o Bookinfy"}
+              {register || recover ? "Faça login" : "Conheça o igluu"}
             </Link>
           </p>
         </main>
