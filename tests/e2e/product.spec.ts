@@ -31,8 +31,21 @@ test("site institucional navega e mantém a proposta comercial aprovada", async 
 }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: /Sua rotina.*Seu negócio/ }),
+    page.getByRole("heading", {
+      name: /Sua agenda em ordem.*Seu dia mais leve/,
+    }),
   ).toBeVisible();
+  await expect(page).toHaveTitle(/Hora Clara/);
+  await expect(
+    page.getByRole("link", { name: "Testar agendamento" }),
+  ).toHaveAttribute("href", "/agendar");
+  await expect(
+    page.getByRole("link", { name: "Explorar o painel" }),
+  ).toHaveAttribute("href", "/login");
+  await page.keyboard.press("Tab");
+  await expect(
+    page.getByRole("link", { name: "Pular para o conteúdo" }),
+  ).toBeFocused();
   await expect(page.getByText("teste grátis", { exact: false })).toHaveCount(0);
   await page
     .getByRole("link", { name: "Soluções", exact: true })
@@ -45,9 +58,7 @@ test("site institucional navega e mantém a proposta comercial aprovada", async 
   await expect(
     page.getByText("Apresentação de recursos. Sem contratação nesta etapa."),
   ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: "IWETI", exact: true }),
-  ).toHaveAttribute("href", "https://iweti.com");
+  await expect(page.getByText(/© \d{4} Hora Clara/)).toBeVisible();
 });
 
 test("cliente agenda, reserva persiste e dono conclui o atendimento", async ({
@@ -82,7 +93,9 @@ test("cliente agenda, reserva persiste e dono conclui o atendimento", async ({
   const downloadEvent = page.waitForEvent("download");
   await page.getByRole("button", { name: "Adicionar ao calendário" }).click();
   const download = await downloadEvent;
+  expect(download.suggestedFilename()).toBe("hora-clara-demonstracao.ics");
   const calendar = await readFile((await download.path())!, "utf8");
+  expect(calendar).toContain("PRODID:-//Hora Clara//Demo//PT-BR");
   expect(calendar).toContain("DTSTART:20261106T200000Z");
   expect(calendar).toContain("DTEND:20261106T210000Z");
   await owner(page);
@@ -202,7 +215,9 @@ test("financeiro exporta os filtros, lista de espera simula e configurações re
   await page.getByLabel("Buscar movimentações").fill("Material de Teste");
   const downloadEvent = page.waitForEvent("download");
   await page.getByRole("button", { name: "Exportar", exact: true }).click();
-  const csv = await readFile((await (await downloadEvent).path())!, "utf8");
+  const download = await downloadEvent;
+  expect(download.suggestedFilename()).toMatch(/^hora-clara-financeiro-demo-/);
+  const csv = await readFile((await download.path())!, "utf8");
   expect(csv).toContain("Material de Teste");
   expect(csv).toContain("-42,50");
   expect(csv).not.toContain("Lucas Martins");
@@ -243,7 +258,7 @@ test("layout móvel navega sem vazamento horizontal", async ({
     .getByRole("link", { name: "Planos", exact: true })
     .click();
   await expect(
-    page.getByRole("heading", { name: /Conheça o que faz parte/ }),
+    page.getByRole("heading", { name: "O que está na demonstração" }),
   ).toBeVisible();
   await owner(page);
   await noOverflow(page);

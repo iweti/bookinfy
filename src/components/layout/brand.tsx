@@ -1,31 +1,19 @@
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { CalendarCheck } from "lucide-react";
 
-export function Brand({ light = false }: { light?: boolean }) {
+export function Brand() {
   return (
-    <Link
-      href="/"
-      className={`brand ${light ? "brand-light" : ""}`}
-      aria-label="Bookinfy, página inicial"
-    >
-      <span className="brand-symbol">
-        <Check strokeWidth={4.5} size={21} />
+    <Link href="/" className="brand" aria-label="Hora Clara, página inicial">
+      <span className="brand-symbol" aria-hidden="true">
+        <CalendarCheck size={21} strokeWidth={2.2} />
       </span>
       <span>
-        Bookin<span className="brand-accent">fy</span>
+        Hora <span className="brand-accent">Clara</span>
       </span>
     </Link>
   );
 }
 
-export function Credit({ light = false }: { light?: boolean }) {
-  return (
-    <p className={`credit ${light ? "credit-light" : ""}`}>
-      Bookinfy © {new Date().getFullYear()} <span aria-hidden="true">·</span>{" "}
-      Desenvolvido por{" "}
-      <a href="https://iweti.com" target="_blank" rel="noreferrer">
-        IWETI
-      </a>
-    </p>
-  );
+export function Credit() {
+  return <p className="credit">© {new Date().getFullYear()} Hora Clara</p>;
 }

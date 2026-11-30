@@ -4,11 +4,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Bookinfy — Sua rotina mais simples. Seu negócio mais forte.",
-    template: "%s · Bookinfy",
+    default: "Hora Clara | Agendamento e gestão",
+    template: "%s · Hora Clara",
   },
   description:
-    "Agendamento online e gestão em um só lugar. Conheça o MVP visual do Bookinfy para barbearias, salões e negócios de cuidado.",
+    "Agendamento online e gestão de agenda, clientes, equipe e financeiro para barbearias, salões e espaços de beleza.",
   robots: { index: false, follow: false },
   icons: { icon: "/icon.svg" },
 };

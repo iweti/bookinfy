@@ -146,7 +146,8 @@ export function Settings() {
                 <div>
                   <h2>Espaço para explorar à vontade.</h2>
                   <p>
-                    Um ambiente fictício para conhecer as jornadas do Bookinfy.
+                    Um ambiente fictício para conhecer as jornadas do Hora
+                    Clara.
                   </p>
                 </div>
                 <ShieldCheck size={21} />

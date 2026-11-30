@@ -106,7 +106,7 @@ export function Finance() {
     );
     const link = document.createElement("a");
     link.href = url;
-    link.download = `bookinfy-financeiro-demo-${month}.csv`;
+    link.download = `hora-clara-financeiro-demo-${month}.csv`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     toast("Relatório demonstrativo exportado com os filtros atuais.");

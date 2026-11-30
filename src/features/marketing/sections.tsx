@@ -1,5 +1,4 @@
 import {
-  ArrowDown,
   ArrowUpRight,
   CalendarDays,
   Check,
@@ -8,208 +7,45 @@ import {
   CircleCheck,
   Clock3,
   Heart,
-  LayoutDashboard,
   MessageCircle,
   Scissors,
-  ShieldCheck,
   Sparkles,
   TrendingUp,
   Users,
   Wallet,
 } from "lucide-react";
-import { Avatar, Badge, ButtonLink } from "@/components/ui/primitives";
+import { Badge, ButtonLink } from "@/components/ui/primitives";
 import Link from "next/link";
-
-export function ProductPreview({ compact = false }: { compact?: boolean }) {
-  return (
-    <div
-      className={`product-preview ${compact ? "product-preview-compact" : ""}`}
-      aria-label="Prévia ilustrativa da agenda Bookinfy"
-    >
-      <div className="preview-toolbar">
-        <span className="preview-dots">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span>Seu negócio, em sintonia.</span>
-        <ShieldCheck size={14} />
-      </div>
-      <div className="preview-body">
-        <aside className="preview-sidebar">
-          <span className="preview-logo">
-            <Check strokeWidth={4} /> b.
-          </span>
-          {[LayoutDashboard, CalendarDays, Users, Wallet].map((Icon, i) => (
-            <span key={i} className={i === 1 ? "selected" : ""}>
-              <Icon size={18} />
-            </span>
-          ))}
-          <span className="preview-sidebar-bottom">
-            <Avatar initials="AC" small />
-          </span>
-        </aside>
-        <div className="preview-content">
-          <div className="preview-title">
-            <div>
-              <span className="preview-eyebrow">TUDO NO SEU TEMPO</span>
-              <h3>
-                Sua agenda, organizada <span>✦</span>
-              </h3>
-            </div>
-            <span className="preview-add">+ Novo</span>
-          </div>
-          <div className="preview-summary">
-            <div>
-              <span>Hoje na agenda</span>
-              <strong>
-                08 <small>atendimentos</small>
-              </strong>
-            </div>
-            <div>
-              <span>Receita prevista</span>
-              <strong>
-                R$ 475<small className="text-green"> · exemplo</small>
-              </strong>
-            </div>
-          </div>
-          <div className="preview-week">
-            <strong>
-              Quinta-feira <small>· sua semana flui melhor</small>
-            </strong>
-            <span>
-              Dia <span className="text-muted">Semana</span>
-            </span>
-          </div>
-          <div className="preview-columns">
-            <span>Horário</span>
-            <span>
-              <i className="professional-dot" /> Leonardo
-            </span>
-            <span>
-              <i className="professional-dot peach" /> Beatriz
-            </span>
-          </div>
-          <div className="preview-calendar">
-            <span className="preview-time">09:00</span>
-            <div className="preview-appointment purple">
-              <strong>Lucas Martins</strong>
-              <span>Corte de cabelo · 30 min</span>
-              <small>
-                <i /> Confirmado
-              </small>
-            </div>
-            <div className="preview-appointment peach">
-              <strong>Mariana Santos</strong>
-              <span>Corte + barba · 60 min</span>
-              <small>
-                <i /> Confirmado
-              </small>
-            </div>
-            <span className="preview-time">09:30</span>
-            <div className="preview-free">
-              <span>Seu próximo cliente pode estar aqui.</span>
-            </div>
-            <span />
-            <span className="preview-time">10:00</span>
-            <div className="preview-appointment blue">
-              <strong>Gabriel Rocha</strong>
-              <span>Barba & cuidado · 30 min</span>
-              <small>
-                <i /> Agendado
-              </small>
-            </div>
-            <div className="preview-free">
-              <span>Horário livre</span>
-            </div>
-          </div>
-          <div className="preview-foot">
-            <span className="small-dot" /> Uma rotina mais leve começa com
-            organização.
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
+import { ProductPreview } from "./product-preview";
 
 export function Hero() {
   return (
     <section className="hero">
       <div className="container hero-grid">
         <div className="hero-copy">
-          <span className="hero-pill">
-            <span className="small-dot" /> SEU NEGÓCIO ONLINE. SUA ROTINA MAIS
-            LEVE.
-          </span>
+          <p className="eyebrow hero-kicker">
+            <CalendarDays size={16} /> Agendamento e gestão
+          </p>
           <h1>
-            Sua rotina
-            <br />
-            mais simples.
-            <br />
-            <em>
-              Seu negócio
-              <br />
-              mais forte.
-            </em>
+            Sua agenda em ordem. <em>Seu dia mais leve.</em>
           </h1>
-          <p>
-            Agendamentos, clientes, equipe e financeiro.
-            <br className="desktop-break" /> Tudo no mesmo lugar, com mais tempo
-            para o que importa: <strong>cuidar de quem chega.</strong>
+          <p className="hero-description">
+            Organize horários, clientes e equipe em um só lugar. Seus clientes
+            agendam online, e você acompanha cada atendimento.
           </p>
           <div className="hero-actions">
-            <ButtonLink href="/cadastro" arrow>
-              Conhecer o Bookinfy
+            <ButtonLink href="/agendar">
+              <CalendarDays size={17} /> Testar agendamento
             </ButtonLink>
-            <ButtonLink href="/agendar" variant="secondary">
-              Ver um agendamento <ArrowUpRight size={17} />
+            <ButtonLink href="/login" variant="secondary">
+              Explorar o painel <ArrowUpRight size={17} />
             </ButtonLink>
           </div>
-          <div className="hero-reassurance">
-            <span>
-              <Check size={15} /> Simples para sua equipe
-            </span>
-            <span>
-              <Check size={15} /> Fácil para seus clientes
-            </span>
-          </div>
+          <p className="hero-demo">Demonstração com dados fictícios.</p>
         </div>
         <div className="hero-visual">
-          <div className="hero-orbit orbit-one" />
-          <div className="hero-orbit orbit-two" />
-          <div className="hero-floating-label">
-            <span className="icon-circle">
-              <CalendarDays size={19} />
-            </span>
-            <div>
-              <strong>Seu próximo capítulo.</strong>
-              <span>Mais organização, novas possibilidades.</span>
-            </div>
-            <Sparkles size={18} />
-          </div>
           <ProductPreview />
-          <div className="hero-floating-success">
-            <span className="success-check">
-              <CheckCheck size={21} />
-            </span>
-            <div>
-              <strong>Um horário livre. Uma nova chance.</strong>
-              <span>Lista de espera pensada para sua agenda.</span>
-            </div>
-            <span className="tiny-tag">EM BREVE</span>
-          </div>
-          <p className="visual-caption">
-            PRÉVIA DO PRODUTO · DADOS ILUSTRATIVOS
-          </p>
         </div>
-      </div>
-      <div className="container hero-bottom">
-        <a href="#solucoes">
-          <span>Conheça uma nova forma de gerir</span>
-          <ArrowDown size={16} />
-        </a>
-        <span>DO PRIMEIRO AGENDAMENTO AO PRÓXIMO CRESCIMENTO.</span>
       </div>
     </section>
   );
@@ -219,17 +55,13 @@ export function BusinessStrip() {
   return (
     <section className="business-strip" id="negocios">
       <div className="container">
-        <p>
-          Para quem transforma
-          <br />
-          <strong>cuidado em negócio.</strong>
-        </p>
+        <p>Para quem atende com hora marcada</p>
         <div>
           {[
             { icon: Scissors, title: "Barbearias" },
             { icon: Sparkles, title: "Salões de beleza" },
             { icon: Heart, title: "Clínicas de estética" },
-            { icon: Users, title: "Seu próximo negócio" },
+            { icon: Users, title: "Estúdios" },
           ].map(({ icon: Icon, title }) => (
             <span key={title}>
               <Icon size={22} strokeWidth={1.5} />
@@ -245,27 +77,24 @@ export function BusinessStrip() {
 const features = [
   {
     icon: CalendarDays,
-    title: "Sua agenda trabalha com você.",
+    title: "Agendamento online",
     description:
       "Serviços, profissionais e horários disponíveis em um fluxo simples para o seu cliente.",
-    tag: "AGENDAMENTO ONLINE",
-    color: "purple",
+    href: "/agendar",
   },
   {
     icon: Wallet,
-    title: "Clareza para o próximo passo.",
+    title: "Gestão financeira",
     description:
       "Receita prevista, atendimentos e uma visão financeira para acompanhar a rotina.",
-    tag: "VISÃO DO NEGÓCIO",
-    color: "green",
+    href: "/login",
   },
   {
     icon: Users,
-    title: "Cada pessoa no seu lugar.",
+    title: "Equipe e clientes",
     description:
       "Uma visão completa para o dono e uma agenda objetiva para quem atende.",
-    tag: "DONO & EQUIPE",
-    color: "peach",
+    href: "/login",
   },
 ];
 
@@ -274,36 +103,23 @@ export function Features() {
     <section className="section features-section" id="solucoes">
       <div className="container">
         <div className="section-heading">
-          <div>
-            <p className="eyebrow">MENOS COMPLICAÇÃO. MAIS POSSIBILIDADES.</p>
-            <h2>
-              Seu dia tem muita coisa.
-              <br />
-              <em>Sua gestão pode ser simples.</em>
-            </h2>
-          </div>
-          <p>
-            Do horário marcado à visão do mês,
-            <br />o Bookinfy conecta as partes da sua rotina.
-          </p>
+          <h2>Da agenda à gestão do negócio</h2>
+          <p>Organize os atendimentos e acompanhe a operação em um só lugar.</p>
         </div>
         <div className="feature-grid">
-          {features.map(
-            ({ icon: Icon, title, description, tag, color }, index) => (
-              <article className={`feature-card feature-${color}`} key={title}>
-                <span className="feature-number">0{index + 1}</span>
-                <span className={`feature-icon ${color}`}>
-                  <Icon size={28} strokeWidth={1.6} />
-                </span>
-                <p className="eyebrow">{tag}</p>
-                <h3>{title}</h3>
-                <p>{description}</p>
-                <Link href={index === 0 ? "/agendar" : "/login"}>
-                  Explorar na demonstração <ArrowUpRight size={17} />
-                </Link>
-              </article>
-            ),
-          )}
+          {features.map(({ icon: Icon, title, description, href }) => (
+            <article className="feature-card" key={title}>
+              <span className="feature-icon">
+                <Icon size={25} strokeWidth={1.7} />
+              </span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+              <Link href={href}>
+                {href === "/agendar" ? "Ver agendamento" : "Ver no painel"}
+                <ArrowUpRight size={16} />
+              </Link>
+            </article>
+          ))}
         </div>
       </div>
     </section>
@@ -315,46 +131,35 @@ export function Workflow() {
     <section className="section workflow-section" id="como-funciona">
       <div className="container workflow-grid">
         <div>
-          <p className="eyebrow">UM FLUXO QUE FAZ SENTIDO</p>
-          <h2>
-            O cliente agenda.
-            <br />
-            Você se organiza.
-            <br />
-            <em>Todo mundo ganha tempo.</em>
-          </h2>
+          <h2>Como funciona o agendamento</h2>
           <p className="section-description">
-            Sem ir e voltar entre conversas e anotações. Um caminho claro, do
-            primeiro clique ao atendimento.
+            Compartilhe o link de agendamento e acompanhe as reservas na agenda
+            da sua equipe.
           </p>
           <ButtonLink href="/agendar" variant="secondary" arrow>
             Experimentar o agendamento
           </ButtonLink>
-          <div className="workflow-note">
-            <ShieldCheck size={17} /> Você está explorando uma demonstração
-            visual.
-          </div>
         </div>
         <div className="workflow-steps">
           {[
             {
-              title: "Um link. Muitas possibilidades.",
+              title: "Escolha do serviço",
               text: "O cliente encontra a unidade, escolhe o serviço e o profissional.",
               icon: Scissors,
             },
             {
-              title: "O melhor horário para cada pessoa.",
+              title: "Escolha do horário",
               text: "Datas e horários organizados, com um resumo antes de confirmar.",
               icon: Clock3,
             },
             {
-              title: "Tudo pronto para receber bem.",
+              title: "Confirmação da reserva",
               text: "O agendamento aparece na agenda e na visão da sua equipe.",
               icon: CircleCheck,
             },
           ].map(({ title, text, icon: Icon }, i) => (
             <article className="workflow-step" key={title}>
-              <span className="step-index">0{i + 1}</span>
+              <span className="step-index">{i + 1}</span>
               <div>
                 <span className="step-icon">
                   <Icon size={21} />
@@ -417,19 +222,9 @@ export function Growth() {
           </div>
         </div>
         <div>
-          <p className="eyebrow">ALÉM DO HORÁRIO MARCADO</p>
-          <h2>
-            Uma agenda cheia
-            <br />é boa.
-            <br />
-            <em>
-              Uma gestão clara
-              <br />é melhor ainda.
-            </em>
-          </h2>
+          <h2>Acompanhe seu negócio</h2>
           <p className="section-description">
-            Entenda sua operação hoje e conheça o que estamos preparando para os
-            próximos passos.
+            Veja os atendimentos e as receitas do mês no painel de gestão.
           </p>
           <ul className="check-list">
             <li>
@@ -461,27 +256,18 @@ export function Plans() {
     <section className="section plans-section" id="planos">
       <div className="container">
         <div className="section-heading centered">
-          <p className="eyebrow">SEU PRÓXIMO PASSO COMEÇA AQUI</p>
-          <h2>
-            Conheça o que faz parte
-            <br />
-            <em>de uma rotina mais leve.</em>
-          </h2>
-          <p>Explore os recursos do Bookinfy em uma demonstração navegável.</p>
+          <h2>O que está na demonstração</h2>
+          <p>
+            Explore os recursos do Hora Clara em uma demonstração navegável.
+          </p>
         </div>
         <div className="plan-panel">
           <div className="plan-intro">
             <span className="plan-icon">
               <CheckCheck size={27} />
             </span>
-            <Badge>BOOKINFY · VISÃO DO PRODUTO</Badge>
-            <h3>
-              Espaço para
-              <br />o seu negócio crescer.
-            </h3>
-            <p>
-              Gestão do cuidado, do primeiro agendamento à visão do negócio.
-            </p>
+            <h3>Agendamento e gestão</h3>
+            <p>Explore o fluxo do cliente e os painéis da equipe.</p>
             <ButtonLink href="/cadastro" arrow>
               Explorar a demonstração
             </ButtonLink>
@@ -523,7 +309,7 @@ export function Plans() {
 export function FAQ() {
   const questions = [
     [
-      "Para quais negócios o Bookinfy está sendo pensado?",
+      "Para quais negócios o Hora Clara está sendo pensado?",
       "Barbearias, salões de beleza, clínicas de estética e outros negócios que trabalham com atendimentos agendados.",
     ],
     [
@@ -547,17 +333,7 @@ export function FAQ() {
     <section className="section faq-section" id="duvidas">
       <div className="container faq-grid">
         <div>
-          <p className="eyebrow">PODE CHEGAR, A GENTE EXPLICA.</p>
-          <h2>
-            Antes do próximo
-            <br />
-            <em>passo, suas dúvidas.</em>
-          </h2>
-          <p className="section-description">
-            Um pouco mais sobre a experiência
-            <br />
-            que estamos construindo.
-          </p>
+          <h2>Perguntas frequentes</h2>
         </div>
         <div className="faq-list">
           {questions.map(([question, answer], i) => (
@@ -580,24 +356,15 @@ export function FinalCTA() {
     <section className="final-cta">
       <div className="container">
         <div>
-          <p className="eyebrow">O PRÓXIMO NÍVEL COMEÇA COM UM PASSO.</p>
-          <h2>
-            Seu tempo vale mais.
-            <br />
-            <span>Seu negócio também.</span>
-          </h2>
+          <h2>Experimente o Hora Clara</h2>
+          <p>Explore a agenda com dados de demonstração.</p>
         </div>
         <div>
-          <ButtonLink href="/cadastro" className="button-white" arrow>
-            Conhecer o Bookinfy
-          </ButtonLink>
+          <ButtonLink href="/cadastro">Criar conta demonstrativa</ButtonLink>
           <Link href="/agendar">
             Ou veja como seu cliente agenda <ChevronRight size={16} />
           </Link>
         </div>
-        <span className="cta-star" aria-hidden="true">
-          ✦
-        </span>
       </div>
     </section>
   );
