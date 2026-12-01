@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Brand, Credit } from "./brand";
+import { liveMode } from "@/lib/bookinfy/mode";
 import { ButtonLink } from "@/components/ui/primitives";
 
 const links = [
@@ -43,11 +44,16 @@ export function MarketingHeader() {
           ))}
         </nav>
         <div className="header-actions">
-          <Link href="/login" className="login-link">
-            Entrar <ArrowUpRight size={15} />
-          </Link>
-          <ButtonLink href="/cadastro" className="header-cta">
-            Criar conta demo
+          {liveMode ? null : (
+            <Link href="/login" className="login-link">
+              Entrar <ArrowUpRight size={15} />
+            </Link>
+          )}
+          <ButtonLink
+            href={liveMode ? "/login" : "/cadastro"}
+            className="header-cta"
+          >
+            {liveMode ? "Acessar painel" : "Criar conta demo"}
           </ButtonLink>
           <button
             className="icon-button mobile-menu-toggle"
@@ -75,8 +81,11 @@ export function MarketingHeader() {
               {link.label}
             </Link>
           ))}
-          <Link href="/cadastro" onClick={() => setOpen(false)}>
-            Conhecer a demonstração
+          <Link
+            href={liveMode ? "/login" : "/cadastro"}
+            onClick={() => setOpen(false)}
+          >
+            {liveMode ? "Acessar painel" : "Conhecer a demonstração"}
           </Link>
         </nav>
       ) : null}
@@ -102,12 +111,14 @@ export function MarketingFooter() {
           <h3>Experimente</h3>
           <Link href="/agendar">Agendamento online</Link>
           <Link href="/login">Painel de gestão</Link>
-          <Link href="/cadastro">Criar conta demonstrativa</Link>
+          {liveMode ? null : (
+            <Link href="/cadastro">Criar conta demonstrativa</Link>
+          )}
         </div>
       </div>
       <div className="container footer-bottom">
         <Credit />
-        <span>Conteúdo e dados de demonstração.</span>
+        {liveMode ? null : <span>Conteúdo e dados de demonstração.</span>}
       </div>
     </footer>
   );

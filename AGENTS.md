@@ -2,9 +2,9 @@
 
 A documentação oficial fica no [vault iweti-obsidian](https://github.com/iweti/iweti-obsidian), na nota [do projeto](https://github.com/iweti/iweti-obsidian/blob/main/bookinfy/bookinfy.md). A pasta correspondente em um checkout irmão é `../iweti-obsidian/bookinfy/`. Mantenha o README curto e as especificações no vault.
 
-Antes de alterar o projeto, leia o índice do projeto e as notas relacionadas à mudança. Os dados da demonstração são fictícios. Go, autenticação e automações reais pertencem a etapas futuras.
+Antes de alterar o projeto, leia o índice do projeto e as notas relacionadas à mudança. O frontend usa dados fictícios no modo padrão. A Etapa 2 usa Go e PostgreSQL para agendamento e acesso do dono no modo `live`. As automações reais pertencem a etapas futuras.
 
-Ao concluir, execute as verificações do frontend adequadas à alteração e registre as mudanças e os resultados na nota correspondente no vault.
+Ao concluir, execute as verificações adequadas às áreas afetadas e registre as mudanças e os resultados na nota correspondente no vault.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

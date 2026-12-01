@@ -15,6 +15,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { Badge, ButtonLink } from "@/components/ui/primitives";
+import { liveMode } from "@/lib/bookinfy/mode";
 import Link from "next/link";
 import { ProductPreview } from "./product-preview";
 
@@ -30,18 +31,23 @@ export function Hero() {
             Sua agenda em ordem. <em>Seu dia mais leve.</em>
           </h1>
           <p className="hero-description">
-            Organize horários, clientes e equipe em um só lugar. Seus clientes
-            agendam online, e você acompanha cada atendimento.
+            {liveMode
+              ? "Seus clientes agendam online, e você acompanha as reservas na agenda do seu negócio."
+              : "Organize horários, clientes e equipe em um só lugar. Seus clientes agendam online, e você acompanha cada atendimento."}
           </p>
           <div className="hero-actions">
             <ButtonLink href="/agendar">
-              <CalendarDays size={17} /> Testar agendamento
+              <CalendarDays size={17} />
+              {liveMode ? "Abrir agendamento" : "Testar agendamento"}
             </ButtonLink>
             <ButtonLink href="/login" variant="secondary">
-              Explorar o painel <ArrowUpRight size={17} />
+              {liveMode ? "Acessar painel" : "Explorar o painel"}{" "}
+              <ArrowUpRight size={17} />
             </ButtonLink>
           </div>
-          <p className="hero-demo">Demonstração com dados fictícios.</p>
+          {liveMode ? null : (
+            <p className="hero-demo">Demonstração com dados fictícios.</p>
+          )}
         </div>
         <div className="hero-visual">
           <ProductPreview />
@@ -74,29 +80,41 @@ export function BusinessStrip() {
   );
 }
 
-const features = [
-  {
-    icon: CalendarDays,
-    title: "Agendamento online",
-    description:
-      "Serviços, profissionais e horários disponíveis em um fluxo simples para o seu cliente.",
-    href: "/agendar",
-  },
-  {
-    icon: Wallet,
-    title: "Gestão financeira",
-    description:
-      "Receita prevista, atendimentos e uma visão financeira para acompanhar a rotina.",
-    href: "/login",
-  },
-  {
-    icon: Users,
-    title: "Equipe e clientes",
-    description:
-      "Uma visão completa para o dono e uma agenda objetiva para quem atende.",
-    href: "/login",
-  },
-];
+const bookingFeature = {
+  icon: CalendarDays,
+  title: "Agendamento online",
+  description:
+    "Serviços, profissionais e horários disponíveis em um fluxo simples para o seu cliente.",
+  href: "/agendar",
+};
+
+const features = liveMode
+  ? [
+      bookingFeature,
+      {
+        icon: CircleCheck,
+        title: "Agenda do dono",
+        description: "Consulte as reservas por negócio e por data.",
+        href: "/login",
+      },
+    ]
+  : [
+      bookingFeature,
+      {
+        icon: Wallet,
+        title: "Gestão financeira",
+        description:
+          "Receita prevista, atendimentos e uma visão financeira para acompanhar a rotina.",
+        href: "/login",
+      },
+      {
+        icon: Users,
+        title: "Equipe e clientes",
+        description:
+          "Uma visão completa para o dono e uma agenda objetiva para quem atende.",
+        href: "/login",
+      },
+    ];
 
 export function Features() {
   return (
@@ -134,7 +152,7 @@ export function Workflow() {
           <h2>Como funciona o agendamento</h2>
           <p className="section-description">
             Compartilhe o link de agendamento e acompanhe as reservas na agenda
-            da sua equipe.
+            do seu negócio.
           </p>
           <ButtonLink href="/agendar" variant="secondary" arrow>
             Experimentar o agendamento
@@ -154,7 +172,9 @@ export function Workflow() {
             },
             {
               title: "Confirmação da reserva",
-              text: "O agendamento aparece na agenda e na visão da sua equipe.",
+              text: liveMode
+                ? "A reserva aparece na agenda do dono."
+                : "O agendamento aparece na agenda e na visão da sua equipe.",
               icon: CircleCheck,
             },
           ].map(({ title, text, icon: Icon }, i) => (
@@ -176,6 +196,8 @@ export function Workflow() {
 }
 
 export function Growth() {
+  if (liveMode) return null;
+
   return (
     <section className="section growth-section">
       <div className="container growth-grid">
@@ -256,8 +278,14 @@ export function Plans() {
     <section className="section plans-section" id="planos">
       <div className="container">
         <div className="section-heading centered">
-          <h2>O que está na demonstração</h2>
-          <p>Explore os recursos do igluu em uma demonstração navegável.</p>
+          <h2>
+            {liveMode ? "Recursos disponíveis" : "O que está na demonstração"}
+          </h2>
+          <p>
+            {liveMode
+              ? "Reserve um horário online ou consulte a agenda do seu negócio."
+              : "Explore os recursos do igluu em uma demonstração navegável."}
+          </p>
         </div>
         <div className="plan-panel">
           <div className="plan-intro">
@@ -265,25 +293,38 @@ export function Plans() {
               <CheckCheck size={27} />
             </span>
             <h3>Agendamento e gestão</h3>
-            <p>Explore o fluxo do cliente e os painéis da equipe.</p>
-            <ButtonLink href="/cadastro" arrow>
-              Explorar a demonstração
+            <p>
+              {liveMode
+                ? "Entre com a conta de dono para ver suas reservas."
+                : "Explore o fluxo do cliente e os painéis da equipe."}
+            </p>
+            <ButtonLink href={liveMode ? "/login" : "/cadastro"} arrow>
+              {liveMode ? "Acessar painel" : "Explorar a demonstração"}
             </ButtonLink>
             <small>
               Apresentação de recursos. Sem contratação nesta etapa.
             </small>
           </div>
           <div className="plan-features">
-            <p className="eyebrow">CONHEÇA NA ETAPA VISUAL</p>
+            <p className="eyebrow">
+              {liveMode ? "AGENDAMENTO E AGENDA" : "CONHEÇA NA ETAPA VISUAL"}
+            </p>
             <ul>
-              {[
-                "Página de agendamento para seus clientes",
-                "Agenda organizada por profissional",
-                "Dashboard do dono e visão da equipe",
-                "Cadastro de clientes, serviços e profissionais",
-                "Visão financeira com dados demonstrativos",
-                "Painel visual da lista de espera",
-              ].map((text) => (
+              {(liveMode
+                ? [
+                    "Página de agendamento para seus clientes",
+                    "Horários calculados em tempo real",
+                    "Consulta de reservas por data",
+                  ]
+                : [
+                    "Página de agendamento para seus clientes",
+                    "Agenda organizada por profissional",
+                    "Dashboard do dono e visão da equipe",
+                    "Cadastro de clientes, serviços e profissionais",
+                    "Visão financeira com dados demonstrativos",
+                    "Painel visual da lista de espera",
+                  ]
+              ).map((text) => (
                 <li key={text}>
                   <CircleCheck size={18} />
                   {text}
@@ -293,8 +334,8 @@ export function Plans() {
             <div className="plan-next">
               <span>EM EVOLUÇÃO</span>
               <p>
-                Integrações, automações e regras operacionais reais serão
-                adicionadas nas próximas etapas.
+                Edição da agenda, acesso da equipe e automações estão previstos
+                para as próximas etapas.
               </p>
             </div>
           </div>
@@ -312,15 +353,19 @@ export function FAQ() {
     ],
     [
       "Posso experimentar o fluxo de agendamento?",
-      "Sim. A demonstração permite escolher unidade, serviço, profissional, data e horário. Use dados fictícios: os agendamentos são demonstrativos e ficam apenas neste navegador.",
+      liveMode
+        ? "Sim. Escolha um estabelecimento, serviço, profissional e horário para reservar."
+        : "Sim. A demonstração permite escolher unidade, serviço, profissional, data e horário. Use dados fictícios: os agendamentos são demonstrativos e ficam apenas neste navegador.",
     ],
     [
       "Minha equipe terá uma visão própria?",
-      "Sim. Na tela de acesso, escolha o perfil de funcionário para conhecer a agenda individual e os status dos atendimentos.",
+      liveMode
+        ? "A agenda está disponível para o dono. A visão individual dos funcionários está prevista para uma etapa futura."
+        : "Sim. Na tela de acesso, escolha o perfil de funcionário para conhecer a agenda individual e os status dos atendimentos.",
     ],
     [
       "Os lembretes por WhatsApp já estão disponíveis?",
-      "Ainda não. O envio de mensagens, a recuperação automática de horários e as demais automações estão previstos para a Etapa 3.",
+      "Ainda não. O envio de mensagens, a recuperação automática de horários e as demais automações estão previstos para uma etapa futura.",
     ],
     [
       "Como conhecer os planos e os valores?",
@@ -355,10 +400,16 @@ export function FinalCTA() {
       <div className="container">
         <div>
           <h2>Experimente o igluu</h2>
-          <p>Explore a agenda com dados de demonstração.</p>
+          <p>
+            {liveMode
+              ? "Acompanhe as reservas do seu negócio."
+              : "Explore a agenda com dados de demonstração."}
+          </p>
         </div>
         <div>
-          <ButtonLink href="/cadastro">Criar conta demonstrativa</ButtonLink>
+          <ButtonLink href={liveMode ? "/login" : "/cadastro"}>
+            {liveMode ? "Acessar painel" : "Criar conta demonstrativa"}
+          </ButtonLink>
           <Link href="/agendar">
             Ou veja como seu cliente agenda <ChevronRight size={16} />
           </Link>
