@@ -220,8 +220,8 @@ function RevenueChart({
         >
           <defs>
             <linearGradient id="revenue-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#9b6aef" stopOpacity=".25" />
-              <stop offset="100%" stopColor="#9b6aef" stopOpacity="0" />
+              <stop offset="0%" stopColor="var(--brand)" stopOpacity=".25" />
+              <stop offset="100%" stopColor="var(--brand)" stopOpacity="0" />
             </linearGradient>
           </defs>
           {[30, 92, 155].map((y) => (
@@ -231,7 +231,7 @@ function RevenueChart({
               y1={y}
               x2="620"
               y2={y}
-              stroke="#ece9f1"
+              stroke="var(--line)"
               strokeDasharray="4 4"
             />
           ))}
@@ -242,7 +242,7 @@ function RevenueChart({
           <polyline
             points={points}
             fill="none"
-            stroke="#8949e7"
+            stroke="var(--brand)"
             strokeWidth="3"
             strokeLinejoin="round"
             strokeLinecap="round"
@@ -253,7 +253,7 @@ function RevenueChart({
               cx="30"
               cy={155 - (values[0] / max) * 125}
               r="4"
-              fill="#8949e7"
+              fill="var(--brand)"
             />
           ) : null}
         </svg>
@@ -465,7 +465,7 @@ export function Dashboard() {
                 cy="60"
                 r="49"
                 fill="none"
-                stroke="#eee7f9"
+                stroke="var(--blue-wash)"
                 strokeWidth="9"
               />
               <circle
@@ -473,7 +473,7 @@ export function Dashboard() {
                 cy="60"
                 r="49"
                 fill="none"
-                stroke="#8b4be6"
+                stroke="var(--brand)"
                 strokeWidth="9"
                 strokeLinecap="round"
                 strokeDasharray={`${todayAppointments.length ? (completedToday / todayAppointments.length) * 308 : 0} 308`}

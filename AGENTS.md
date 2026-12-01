@@ -1,10 +1,10 @@
-# Bookinfy — instruções para agentes
+# igluu
 
-A documentação oficial está no [vault unificado da IWETI](https://github.com/iweti/iweti-obsidian), na pasta `bookinfy/`. O índice do projeto é `bookinfy/bookinfy.md`. Mantenha o README curto e coloque as especificações e registros de entrega no vault.
+A documentação oficial fica no [vault iweti-obsidian](https://github.com/iweti/iweti-obsidian), na nota [do projeto](https://github.com/iweti/iweti-obsidian/blob/main/bookinfy/bookinfy.md). A pasta correspondente em um checkout irmão é `../iweti-obsidian/bookinfy/`. Mantenha o README curto e as especificações no vault.
 
-Antes de alterar o projeto, abra o índice do Bookinfy, as orientações do vault e as notas ligadas ao módulo afetado. Se as notas estiverem indisponíveis, procure o repositório `iweti/iweti-obsidian` e peça acesso se necessário. Alinhe decisões de produto que estiverem em aberto.
+Antes de alterar o projeto, leia o índice do projeto e as notas relacionadas à mudança. O frontend usa dados fictícios no modo padrão. A Etapa 2 usa Go e PostgreSQL para agendamento e acesso do dono no modo `live`. As automações reais pertencem a etapas futuras.
 
-Ao concluir uma mudança, execute as verificações relevantes e atualize as notas afetadas, a data de revisão e o registro de validação no vault. Descreva o que foi executado e as pendências concretas. Leia os guias locais do Next.js para as APIs tocadas.
+Ao concluir, execute as verificações adequadas às áreas afetadas e registre as mudanças e os resultados na nota correspondente no vault.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

@@ -44,14 +44,16 @@ export function MarketingHeader() {
           ))}
         </nav>
         <div className="header-actions">
-          <Link href="/login" className="login-link">
-            Entrar <ArrowUpRight size={15} />
-          </Link>
+          {liveMode ? null : (
+            <Link href="/login" className="login-link">
+              Entrar <ArrowUpRight size={15} />
+            </Link>
+          )}
           <ButtonLink
             href={liveMode ? "/login" : "/cadastro"}
             className="header-cta"
           >
-            {liveMode ? "Acessar painel" : "Conhecer o Bookinfy"}
+            {liveMode ? "Acessar painel" : "Criar conta demo"}
           </ButtonLink>
           <button
             className="icon-button mobile-menu-toggle"
@@ -97,14 +99,7 @@ export function MarketingFooter() {
       <div className="container footer-main">
         <div>
           <Brand />
-          <p>
-            Mais tempo para cuidar.
-            <br />
-            Mais espaço para crescer.
-          </p>
-          {liveMode ? null : (
-            <span className="footer-demo">MVP visual · Etapa 1</span>
-          )}
+          <p>Agendamento e gestão para negócios de atendimento.</p>
         </div>
         <div>
           <h3>Explore</h3>
@@ -119,10 +114,6 @@ export function MarketingFooter() {
           {liveMode ? null : (
             <Link href="/cadastro">Criar conta demonstrativa</Link>
           )}
-        </div>
-        <div className="footer-note">
-          <span className="small-dot" /> Feito para sua próxima fase.
-          <p>Uma experiência de gestão para quem cuida de pessoas.</p>
         </div>
       </div>
       <div className="container footer-bottom">

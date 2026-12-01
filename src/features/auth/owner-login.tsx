@@ -36,7 +36,7 @@ export function OwnerLogin() {
   return (
     <div className="auth-page">
       <aside className="auth-story">
-        <Brand light />
+        <Brand />
         <div className="auth-story-copy">
           <h2>Organize sua agenda.</h2>
           <p>Consulte os horários reservados no seu estabelecimento.</p>

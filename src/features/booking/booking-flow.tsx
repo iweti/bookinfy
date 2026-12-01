@@ -192,10 +192,11 @@ function BookingFlow({
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
       demo
-        ? "PRODID:-//Bookinfy//Demo//PT-BR"
-        : "PRODID:-//Bookinfy//Agendamento//PT-BR",
+        ? "PRODID:-//igluu//Demo//PT-BR"
+        : "PRODID:-//igluu//Agendamento//PT-BR",
       "BEGIN:VEVENT",
-      `UID:${lastBooking.id}@bookinfy`,
+      // Keep the demo identifier stable when a booking is exported again.
+      `UID:${lastBooking.id}@${demo ? "bookinfy.demo" : "bookinfy"}`,
       `DTSTAMP:${stamp(new Date())}`,
       `DTSTART:${stamp(start)}`,
       `DTEND:${stamp(end)}`,
@@ -215,9 +216,7 @@ function BookingFlow({
     );
     const anchor = document.createElement("a");
     anchor.href = url;
-    anchor.download = demo
-      ? "bookinfy-demonstracao.ics"
-      : "bookinfy-reserva.ics";
+    anchor.download = demo ? "igluu-demonstracao.ics" : "igluu-reserva.ics";
     anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
