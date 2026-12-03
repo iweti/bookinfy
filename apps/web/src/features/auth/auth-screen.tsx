@@ -22,7 +22,7 @@ import {
   Field,
   InlineError,
 } from "@/components/ui/primitives";
-import { ProductPreview } from "@/features/marketing/product-preview";
+import { ProductPreview } from "./product-preview";
 import { useDemo } from "@/lib/data/use-demo";
 import { repository } from "@/lib/data/mock-repository";
 import type { Role } from "@/types/domain";
