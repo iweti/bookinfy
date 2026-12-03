@@ -26,41 +26,6 @@ async function noOverflow(page: Page) {
     .toBe(true);
 }
 
-test("site institucional navega e mantém a proposta comercial aprovada", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await expect(
-    page.getByRole("heading", {
-      name: /Sua agenda em ordem.*Seu dia mais leve/,
-    }),
-  ).toBeVisible();
-  await expect(page).toHaveTitle(/igluu/);
-  await expect(
-    page.getByRole("link", { name: "Testar agendamento" }),
-  ).toHaveAttribute("href", "/agendar");
-  await expect(
-    page.getByRole("link", { name: "Explorar o painel" }),
-  ).toHaveAttribute("href", "/login");
-  await page.keyboard.press("Tab");
-  await expect(
-    page.getByRole("link", { name: "Pular para o conteúdo" }),
-  ).toBeFocused();
-  await expect(page.getByText("teste grátis", { exact: false })).toHaveCount(0);
-  await page
-    .getByRole("link", { name: "Soluções", exact: true })
-    .first()
-    .click();
-  await expect(
-    page.getByRole("heading", { name: /As partes da sua rotina/ }),
-  ).toBeVisible();
-  await page.getByRole("link", { name: "Planos", exact: true }).first().click();
-  await expect(
-    page.getByText("Apresentação de recursos. Sem contratação nesta etapa."),
-  ).toBeVisible();
-  await expect(page.getByText(/© \d{4} igluu/)).toBeVisible();
-});
-
 test("cliente agenda, reserva persiste e dono conclui o atendimento", async ({
   page,
 }) => {
@@ -246,20 +211,6 @@ test("layout móvel navega sem vazamento horizontal", async ({
   page,
 }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-  await noOverflow(page);
-  await page.screenshot({
-    path: testInfo.outputPath("landing-mobile.png"),
-    fullPage: true,
-  });
-  await page.getByRole("button", { name: "Abrir menu", exact: true }).click();
-  await page
-    .getByRole("navigation", { name: "Navegação móvel" })
-    .getByRole("link", { name: "Planos", exact: true })
-    .click();
-  await expect(
-    page.getByRole("heading", { name: "O que está na demonstração" }),
-  ).toBeVisible();
   await owner(page);
   await noOverflow(page);
   await page.screenshot({
@@ -364,23 +315,6 @@ test("links incompletos e armazenamento incompatível têm recuperação visíve
 test("telas representativas passam pela auditoria de acessibilidade", async ({
   page,
 }, testInfo) => {
-  await page.goto("/");
-  await page.screenshot({
-    path: testInfo.outputPath("landing-desktop.png"),
-    fullPage: true,
-  });
-  const landing = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-    .analyze();
-  expect(
-    landing.violations.map((v) => ({
-      id: v.id,
-      nodes: v.nodes.map((n) => ({
-        target: n.target,
-        summary: n.failureSummary,
-      })),
-    })),
-  ).toEqual([]);
   await owner(page);
   await page.screenshot({
     path: testInfo.outputPath("dashboard-desktop.png"),

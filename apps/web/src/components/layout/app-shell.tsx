@@ -325,8 +325,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               configurações do dono.
             </p>
             <p>Nenhum pagamento, mensagem ou e-mail é enviado.</p>
-            <ButtonLink href="/como-funciona" variant="secondary">
-              Conhecer a jornada
+            <ButtonLink href="/agendar" variant="secondary">
+              Abrir agendamento
             </ButtonLink>
           </div>
         </Modal>
