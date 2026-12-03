@@ -7,8 +7,8 @@ import (
 	"errors"
 	"time"
 
-	"github.com/iweti/bookinfy/backend/internal/auth"
-	"github.com/iweti/bookinfy/backend/internal/booking"
+	"github.com/iweti/igluu/backend/internal/auth"
+	"github.com/iweti/igluu/backend/internal/booking"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgconn"
 	"github.com/jackc/pgx/v5/pgxpool"

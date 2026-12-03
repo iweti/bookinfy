@@ -15,8 +15,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/iweti/bookinfy/backend/internal/auth"
-	"github.com/iweti/bookinfy/backend/internal/booking"
+	"github.com/iweti/igluu/backend/internal/auth"
+	"github.com/iweti/igluu/backend/internal/booking"
 	"golang.org/x/time/rate"
 )
 

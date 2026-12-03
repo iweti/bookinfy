@@ -35,7 +35,7 @@ function publish(next: DemoData) {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshot));
   } catch {
-    window.dispatchEvent(new Event("bookinfy:storage-unavailable"));
+    window.dispatchEvent(new Event("igluu:storage-unavailable"));
   }
   listeners.forEach((listener) => listener());
 }

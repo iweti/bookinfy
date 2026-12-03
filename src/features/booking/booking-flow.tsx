@@ -38,9 +38,9 @@ import { availableSlots } from "@/lib/scheduling";
 import {
   apiMessage,
   businessPath,
-  useBookinfyRequest,
-} from "@/lib/bookinfy/api-client";
-import { liveMode } from "@/lib/bookinfy/mode";
+  useIgluuRequest,
+} from "@/lib/igluu/api-client";
+import { liveMode } from "@/lib/igluu/mode";
 import type { Appointment, BookingDraft } from "@/types/domain";
 import {
   createLiveBooking,
@@ -258,7 +258,7 @@ function BookingFlow({
     tenant && service && professional && date
       ? { tenant, service, professional }
       : null;
-  const remoteSlots = useBookinfyRequest<string[]>(
+  const remoteSlots = useIgluuRequest<string[]>(
     !demo && step === "data-horario" && selection
       ? `${businessPath(selection.tenant.id)}/slots?${new URLSearchParams({
           service: selection.service.id,

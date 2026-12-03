@@ -13,18 +13,21 @@ import (
 	"testing"
 	"time"
 
-	"github.com/iweti/bookinfy/backend/internal/booking"
-	"github.com/iweti/bookinfy/backend/internal/httpapi"
-	"github.com/iweti/bookinfy/backend/internal/postgres"
+	"github.com/iweti/igluu/backend/internal/booking"
+	"github.com/iweti/igluu/backend/internal/httpapi"
+	"github.com/iweti/igluu/backend/internal/postgres"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
 func testStore(t *testing.T) postgres.Store {
 	t.Helper()
-	url := os.Getenv("BOOKINFY_TEST_DATABASE_URL")
+	url, ok := os.LookupEnv("IGLUU_TEST_DATABASE_URL")
+	if !ok {
+		url = os.Getenv("BOOKINFY_TEST_DATABASE_URL")
+	}
 	if url == "" {
-		t.Skip("defina BOOKINFY_TEST_DATABASE_URL para testar contra PostgreSQL")
+		t.Skip("defina IGLUU_TEST_DATABASE_URL para testar contra PostgreSQL")
 	}
 	ctx := context.Background()
 	admin, err := pgxpool.New(ctx, url)
@@ -32,7 +35,7 @@ func testStore(t *testing.T) postgres.Store {
 		t.Fatal(err)
 	}
 	t.Cleanup(admin.Close)
-	schema := "bookinfy_test_" + strings.ReplaceAll(time.Now().UTC().Format("20060102_150405.000000000"), ".", "_")
+	schema := "igluu_test_" + strings.ReplaceAll(time.Now().UTC().Format("20060102_150405.000000000"), ".", "_")
 	identifier := pgx.Identifier{schema}.Sanitize()
 	if _, err := admin.Exec(ctx, "CREATE SCHEMA "+identifier); err != nil {
 		t.Fatal(err)
